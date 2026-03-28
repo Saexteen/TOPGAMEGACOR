@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator Gacor - Custom Emote</title>
+    <style>
+        body {
+            background-color: #0d0d0d;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            background-color: #1a1a1a;
+            border: 2px solid #ffcc00;
+            border-radius: 20px;
+            padding: 25px;
+            width: 95%;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(255, 204, 0, 0.2);
+        }
+
+        #copy-area {
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        .section { margin-bottom: 5px; }
+
+        .header-text {
+            color: #ffcc00;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+
+        .kode-box {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #e0e0e0;
+        }
+
+        .game-list {
+            font-weight: bold;
+            line-height: 1.8;
+            font-size: 1.05em;
+            text-transform: uppercase;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            padding: 15px;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1em;
+            border: none;
+            transition: 0.2s;
+            text-transform: uppercase;
+        }
+
+        .btn-generate {
+            background: linear-gradient(180deg, #ffcc00, #cc9900);
+            color: #000;
+        }
+
+        .btn-copy {
+            background-color: #333;
+            color: #fff;
+            border: 1px solid #ffcc00;
+        }
+
+        .btn:active { transform: scale(0.96); }
+        
+        #notif {
+            color: #00ff00;
+            font-size: 0.9em;
+            margin-top: 10px;
+            display: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="copy-area">
+            <div id="sec-pragmatic">
+                <div class="header-text">🔥 5 TOP GAME PRAGMATIC PLAY HARI INI 🔥</div>
+                <div class="kode-box">⚡️ KODE UNIK HARI INI : [ --- - --- - --- ] ⚡️</div>
+                <div class="game-list">(Ready)</div>
+            </div>
+            
+            <div><br></div> <div id="sec-pgsoft">
+                <div class="header-text">✨ 5 TOP GAME PG SOFT HARI INI ✨</div>
+                <div class="kode-box">⚡️ KODE UNIK HARI INI : [ --- - --- - --- ] ⚡️</div>
+                <div class="game-list">(Ready)</div>
+            </div>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn btn-generate" onclick="mulaiGenerate()">🔄 GENERATE GAME 🔄</button>
+            <button class="btn btn-copy" onclick="copyHasil()">📋 SALIN HASIL 📋</button>
+        </div>
+        
+        <div id="notif">✅ BERHASIL DISALIN!</div>
+    </div>
+
+    <script>
+        const pragmaticGames = ["Happy Dragon", "Triple Pot Diamond", "Furry Bonanza Megaways", "Haunted Crypt", "Fortune Of Olympus", "Olympus Wins Super Scatter", "Sweet Burst", "Mahjong Wins 1000", "Big Bass Reel Repeat", "Code of Cairo", "Argonauts", "Dino Drop", "Ice Mints", "Wolf Gold 4 Pack", "Sweet Bonanza 1000", "Gates of Olympus", "Mahjong Wins 2", "Lucky Tiger 1000", "Olympus Wins", "Starlight Princess", "Starlight Wins", "Sweet Bonanza", "Sugar Rush 1000", "Lucky Phoenix", "Wisdom of Athena 1000", "777 Rush", "Mahjong Wins - Gong Xi Fa Cai", "5 Lions", "888 Gold", "Monkey Warrior", "Jokers Jewels", "Sweet Bonanza Xmas", "Magic Journey", "Aztec Bonanza", "Wild West Gold", "Great Rhino Megaways", "Aztec Gems Deluxe", "Christmas Carol Megaways", "Bonanza Gold", "Madame Destiny Megaways", "Power of Thor Megaways", "5 Lions Megaways", "Pyramid Bonanza", "Treasure Wild", "Cash Bonanza", "Piggy Bank Bills", "The Tweety House", "Candy Village", "Day of Dead", "Mystic Chief", "Star Pirates Code", "John Hunter and the Quest for Bermuda Riches", "Big Juan", "Santa's Wonderland", "Bubble Pop", "Book of Fallen", "Bounty Gold", "Hockey Attack", "Fortune of Giza", "Big Bass Bonanza Megaways", "Super X", "Lucky New Year Tiger Treasures", "Emperor Caishen", "Crystal Caverns Megaways", "Smugglers Cove", "Magicians Secrets", "Gates of Valhalla", "Wild Depths", "Christmas Big Bass Bonanza", "Gold Party", "Elemental Gems Megaways", "Rock Vegas", "Colossal Cash Zone", "Cash Patrol", "The Ultimate 5", "Book of Aztec King", "Wild Beach Party", "Might of Ra", "Bull Fiesta", "Rainbow Gold", "Snakes and Ladders Megadice", "Barn Festival", "Disco Lady", "Tic Tac Take", "Queenie", "Chicken Chase", "Wild West Gold Megaways", "Clover Gold", "Drill that Gold", "Fire Strike 2", "Spirit of Adventure", "Eye of Cleopatra", "Goblin Heist Powernudge", "The Great Stick-Up", "Zombie Carnival", "Rise of Samurai III", "North Guardians", "Koi Pond", "Cleocatra", "Cosmic Cash", "Little Gem", "Queen of Gods", "Mahjong Panda", "Bomb Bonanza", "Big Bass Splash", "Shining Hot 5", "Shining Hot 20", "Shining Hot 40", "Shining Hot 100", "Coffee Wild", "Tropical Tiki", "Cheeky Emperor", "Sugar Rush", "Hot to Burn Extreme", "Magic Money Maze", "Octobeer Fortunes", "Gorilla Mayhem", "Fire Hot 5", "Fire Hot 20", "Fire Hot 40", "Fire Hot 100", "Greedy Wolf", "Down The Rails", "Floating Dragon Megaways", "Wildman Super Bonanza", "Candy Stars", "Black Bull", "Book of Golden Sands", "Muertos Multiplier Megaways", "Crown of Fire", "Snakes & Ladders - Snake Eyes", "Legend of Heroes Megaways", "Striking Hot 5", "Wild Hop & Drop", "Sword of Ares", "Old Gold Miner Megaways", "John Hunter & the Book of Tut Respin", "Spin & Score Megaways", "Santa's Great Gifts", "Bigger Bass Blizzard - Christmas Catch", "Kingdom of Asgard", "Release the Kraken 2", "Aztec Blaze", "Starlight Christmas", "Towering Fortunes", "Firebird Spirit - Connect & Collect", "Big Bass Bonanza - Keeping it Reel", "Gems of Serengeti", "Pirate Golden Age", "Shield Of Sparta", "Gates of Gatot Kaca", "Lucky Fishing Megaways", "5 Rabbits Megaways", "Dragon Hero", "PIZZA! PIZZA? PIZZA!", "Reel Banks", "Sweet Powernudge", "Pinup Girls", "Hot Pepper", "Gates of Aztec", "Fury of Odin Megaways", "Wild Wild Bananas", "Mammoth Gold Megaways", "Mochimon", "Secret City Gold", "Fish Eye", "Monster Superlanche", "Gatot Kaca's Fury", "Fire Archer", "Club Tropicana", "The Dog House Multihold", "Wild West Duels", "Mystery Of The Orient", "Rabbit Garden", "Fruits of the Amazon", "The Knight King", "Moonshot", "Big Bass - Hold & Spinner", "The Red Queen", "Wild Celebrity Bus Megaways", "3 Dancing Monkeys", "African Elephant", "Gods of Giza", "Jane Hunter and the Mask of Montezuma", "Cowboy Coins", "Kingdom of the Dead", "Jasmine Dreams", "Holiday Ride", "Diamonds of Egypt", "Sticky Bees", "Wild Bison Charge", "Excalibur Unleashed", "Zeus vs Hades - Gods of War", "Knight Hot Spotz", "Floating Dragon - Boat Festival", "Jewel Rush", "Robber Strike", "Frogs & Bugs", "Lamp Of Infinity", "Pirates Pub", "Fat Panda", "Wisdom of Athena", "Big Bass Amazon Xtreme", "Heist for the Golden Nuggets", "Hellvis Wild", "Joker Race", "3 Buzzing Wilds", "Cash Box", "Kraken's Sky Bounty", "Spellbinding Mystery", "Power of Merlin Megaways", "Diamond Cascade", "Lobster Bob’s Crazy Crab Shack", "Rocket Blast Megaways", "Mustang Trail", "Forge of Olympus", "Pub Kings", "Piggy Bankers", "Mahjong Wins", "Gold Oasis", "Big Bass Hold & Spinner Megaways", "Cyclops Smash", "Frozen Tropics", "8 Golden Dragon Challenge", "John Hunter and the Book of Tut Megaways", "Fortunes of Aztec", "Candy Blitz", "Tundra’s Fortune", "Gravity Bonanza", "Infective Wild", "Cash Chips", "Rainbow Reels", "Big Bass Halloween", "Sweet Bonanza Dice", "Demon Pots", "The Money Men Megaways", "888 Bonanza", "Viking Forge", "Grace of Ebisu", "Twilight Princess", "Rujak Bonanza", "Sugar Supreme Powernudge", "Joker Jewels Dice", "Chase for Glory", "Timber Stacks", "Nile Fortunes", "Big Bass Christmas Bash", "Ding Dong Christmas Bells", "Sugar Rush Xmas", "The Dog House Dice Show", "5 Frozen Charms Megaways", "Candy Jar Clusters", "Sea Fantasy", "Fire Stampede", "The Wild Gang", "Juicy Fruits Multihold", "Floating Dragon New Year Festival Ultra Megaways", "Year of the Dragon King", "Good Luck & Good Fortune", "Castle of Fire", "The Big Dawgs", "Fortune Dragon", "Trees of Treasure", "Loki’s Riches", "Blade & Fangs", "Mahjong Wins Bonus", "Fortune Ace", "Blazing Wilds Megaways", "Big Bass Floats My Boat", "The Alter Ego", "Wheel O' Gold", "Pompeii Megareels Megaways", "Strawberry Cocktail", "Mighty Munching Melons", "Great Lagoon", "Train to Seoul", "Gates of Olympus Dice", "Beware The Deep Megaways", "Power of Ninja", "Gear of Horus", "Big Bass Day at the Races", "Rise of Samurai 4", "Pot of Fortune", "Cyber Heist", "Fire Portals", "Release the Bison", "Big Burger Load it up with Xtra cheese", "The Dog House – Dog or Alive", "Aztec Powernudge", "Big Bass Secrets of the Golden Lake", "Ripe Rewards", "Barnyard Megahays Megaways", "Ice Lobster", "Candy Blitz Bombs", "Wukong Rush", "Jokers Jewels Wild", "Lobster Bob’s Sea Food and Win It", "Heroic Spins", "Heart of Cleopatra", "Revenge of Loki Megaways", "Odds On Winner", "Dwarf & Dragon", "Rise of Pyramids", "Fruity Treats", "Starlight Princess Pachi", "Wildies", "Devilicious", "Big Bass Bonanza – Reel Action", "Medusa’s Stone", "Buffalo King Untamed Megaways", "Hand of Midas 2", "Sweet Kingdom", "Crank It Up", "Sumo Supreme Megaways", "Hot to Burn Multiplier", "6 Jokers", "Dynamite Diggin Doug", "Jokers Jewels Hot", "Bow of Artemis", "Samurai Code", "Money Stacks", "Running Sushi", "Yeti Quest", "Jackpot Hunter", "Forging Wilds", "Hot to Burn – 7 Deadly Free Spins", "Aztec Treasure Hunt", "Dragon Gold 88", "Gem Elevator", "Angel vs Sinner", "Mustang Gold Megaways", "Big Bass Vegas Double Down Deluxe", "Congo Cash XL", "Oodles of Noodles", "Mystery Mice", "Badge Blitz", "Chests of Cai Shen", "Anime Mecha Megaways", "The Dog House - Muttley Crew", "Fortune Hit’n Roll", "Release the Kraken Megaways", "Big Bass Halloween 2", "Vampy Party", "Fangtastic Freespins", "7 Clovers of Fortune", "Candy Corner", "Eternal Empress - Freeze Time", "Wolf Gold Ultimate", "Himalayan Wild", "Moleionaire", "Big Bass Xmas Xtreme", "Might of Freya Megaways", "Money Stacks Dice", "Wolf Gold Dice", "Sugar Rush Dice", "Penguins Christmas Party Time", "Gates of Olympus Xmas 1000", "Santa's Xmas Rush", "Tiny Toads", "Dragon King Hot Pots", "Money Stacks Megaways", "Big Bass Bonanza 3 Reeler", "Mining Rush", "Aztec Smash", "Fonzo’s Feline Fortunes", "Aztec Gems Megaways", "Wild Wild Pearls", "Irish Crown", "Wild Wildebeest Wins", "Savannah Legend"];
+        const pgSoftGames = ["Mayan Destiny", "Inferno Mayhem", "Fortune House", "Galaxy Miner", "Dragons Treasure Quest", "Diner Frenzy Spins", "Jack the Giant Hunter", "Dead Mans Riches", "Knockout Riches", "Mahjong Ways", "Wild Bandito", "Treasures of Aztec", "Ways of the Qilin", "Gemstones Gold", "Cocktail Nights", "Pinata Wins", "Mafia Mayhem", "Jurassic Kingdom", "Anubis Wrath", "Queen of Bounty", "Cai Shen Wins", "The Great Icescape", "Speed Winner", "Dragon Hatch 2", "Doomsday Rampage", "Graffiti Rush", "Mr Treasures Fortune", "Incan Wonders", "Fortune Snake", "Chocolate Deluxe", "Rio Fantasia", "Museum Mystery", "Oishi Delights", "Three Crazy Piggies", "Wings of Iguazu", "Yakuza Honor", "Shark Bounty", "Zombie Outbreak", "Futebol Fever", "Chicky Run", "Mystic Potion", "Cash Mania", "Fortune Dragon", "Werewolf's Hunt", "Tsar Treasures", "Forge of Wealth", "Wild Heist Cashout", "Ultimate Striker", "Ninja Raccoon Frenzy", "Gladiator's Glory", "Safari Wilds", "Cruise Royale", "Fruity Candy", "Lucky Clover Riches", "Fortune Rabbit", "Super Golf Drive", "Bakery Bonanza", "Rave Party Fever", "Midas Fortune", "Asgardian Rising", "Diner Delights", "Alchemy Gold", "Totem Wonders", "Wild Coaster", "Legend of Perseus", "Lucky Piggy", "Dreams of Macau", "Ganesha Fortune", "Dragon Hatch", "Gem Saviour Sword", "Dragon Legend", "Fortune Gods", "Prosperity Lion", "Songkran Splash", "Hawaiian Tiki", "Fish Prawn Crab", "Battleground Royale", "The Queen's Banquet", "Rooster Rumble", "Butterfly Blossom", "Destiny of Sun & Moon", "Garuda Gems", "Fortune Tiger", "Mask Carnival", "Emoji Riches", "Spirited Wonders", "Buffalo Win", "Supermarket Spree", "Raider Jane Crypt of Fortune", "Mermaid Riches", "Rise of Apollo", "Heist Stakes", "Candy Bonanza", "Majestic Treasures", "Crypto Gold", "Jack Frosts Winter", "Bali Vacation", "Opera Dynasty", "Thai River Wonders", "Guardians of Ice & Fire", "Secrets of Cleopatra", "Jewels of Prosperity", "Galactic Gems", "Genies 3 Wishes", "Wild Fireworks", "Phoenix Rises", "Circus Delight", "Egypts Book of Mystery", "Candy Burst", "Bikini Paradise", "Fortune Mouse", "Shaolin Soccer", "Muay Thai Champion", "Dragon Tiger Luck", "Gem Saviour Conquest", "Flirting Scholar", "Leprechaun Riches", "Ninja vs Samurai", "Vampires Charm", "Captains Bounty", "Journey to the Wealth", "Double Fortune", "Emperors Favour", "Ganesha Gold", "Symbols Of Egypt", "Jungle Delight", "Piggy Gold", "Santas Gift Rush", "Mr. Hallow-Win!", "Legend of Hou Yi", "Hip Hop Panda", "Hotpot", "Tree of Fortune", "Plushie Frenzy", "Win Win Won", "Reel Love", "Hood vs Wolf", "Medusa 1", "Medusa 2", "Gem Saviour", "Honey Trap of Diao Chan"];
+
+        function shuffle(array) { return [...array].sort(() => 0.5 - Math.random()); }
+        function getCode() { return `⚡️ KODE UNIK HARI INI : [ ${Math.floor(Math.random()*900)+100} - ${Math.floor(Math.random()*900)+100} - ${Math.floor(Math.random()*900)+100} ] ⚡️`; }
+
+        function mulaiGenerate() {
+            // Pragmatic - Semuanya Api 🔥
+            const pSec = document.getElementById('sec-pragmatic');
+            pSec.querySelector('.kode-box').innerText = getCode();
+            pSec.querySelector('.game-list').innerHTML = shuffle(pragmaticGames).slice(0,5).map(n => `<div>🔥 ${n} 🔥</div>`).join('');
+            
+            // PG Soft - Semuanya Bintang ✨
+            const pgSec = document.getElementById('sec-pgsoft');
+            pgSec.querySelector('.kode-box').innerText = getCode();
+            pgSec.querySelector('.game-list').innerHTML = shuffle(pgSoftGames).slice(0,5).map(n => `<div>✨ ${n} ✨</div>`).join('');
+            
+            document.getElementById('notif').style.display = 'none';
+        }
+
+        function copyHasil() {
+            const area = document.getElementById('copy-area');
+            const textToCopy = area.innerText;
+            
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const notif = document.getElementById('notif');
+                notif.style.display = 'block';
+                setTimeout(() => { notif.style.display = 'none'; }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
